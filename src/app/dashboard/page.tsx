@@ -46,6 +46,7 @@ export default async function DashboardPage() {
           <DashboardCard
             title="Practice Questions"
             description="Try fill-in-the-blank and multiple-choice exercises."
+            href="/practice"
           />
           <DashboardCard
             title="Progress"
@@ -94,14 +95,22 @@ export default async function DashboardPage() {
 function DashboardCard({
   title,
   description,
+  href,
 }: {
   title: string;
   description: string;
+  href?: string;
 }) {
-  return (
-    <div className="border rounded-xl p-6">
+  const content = (
+    <div className="border rounded-xl p-6 hover:bg-gray-50 transition">
       <h2 className="text-xl font-bold mb-2">{title}</h2>
       <p className="text-gray-600">{description}</p>
     </div>
   );
+
+  if (href) {
+    return <a href={href}>{content}</a>;
+  }
+
+  return content;
 }
