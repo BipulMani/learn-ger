@@ -1,28 +1,10 @@
-export default function LoginPage() {
-    return (
-        <div className="max-w-md mx-auto mt-20">
-            <h1 className="text-3xl font-bold mb-6">
-                Login
-            </h1>
-        
-        <form className="space-y-4">
-            <input
-                type="email"
-                placeholder="Email"
-                className="w-full border p-3 rounded"
-            />
+import LoginForm from "@/components/auth/LoginForm";
 
-            <input
-                type="password"
-                placeholder="Password"
-                className="w-full border p-3 rounded"
-            />
-            <button
-                className="w-full bg-black text-white p-3 rounded"
-            >
-                Login 
-            </button>
-        </form>
-        </div>
-    )
+export default function LoginPage() {
+  return (
+    <div className="max-w-md mx-auto mt-20 px-6">
+      <h1 className="text-3xl font-bold mb-6">Login</h1>
+      <LoginForm />
+    </div>
+  );
 }
