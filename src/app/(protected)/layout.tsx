@@ -1,14 +1,20 @@
-import DashboardNav from "@/components/layout/DashboardNav";
+import { redirect } from "next/navigation";
+import { getCurrentProfile } from "@/lib/auth/getCurrentProfile";
 
-export default function ProtectedLayout({
+export default async function ProtectedLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <DashboardNav />
-      {children}
-    </>
-  );
+  const profile = await getCurrentProfile();
+
+  if (!profile) {
+    redirect("/login");
+  }
+
+  if (profile.is_deactivated) {
+    redirect("/deactivated");
+  }
+
+  return <>{children}</>;
 }
