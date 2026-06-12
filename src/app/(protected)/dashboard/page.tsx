@@ -50,7 +50,13 @@ export default async function DashboardPage() {
           />
           <DashboardCard
             title="Progress"
-            description="Track your German learning journey."
+            description="See your accuracy by level and weak grammar topics."
+            href="/progress"
+          />
+          <DashboardCard
+            title="Shuffled Questions"
+            description="Practice random questions by level and topic."
+            href="/shuffled"
           />
         </section>
       )}
@@ -60,6 +66,7 @@ export default async function DashboardPage() {
           <DashboardCard
             title="Create Questions"
             description="Add grammar, vocabulary and writing exercises."
+            href="/instructor/questions/new"
           />
           <DashboardCard
             title="Review Students"

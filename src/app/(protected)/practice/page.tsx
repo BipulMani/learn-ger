@@ -21,6 +21,9 @@ export default async function PracticePage() {
       options,
       correct_answer,
       explanation,
+      audio_url,
+      tags,
+      example_answer,
       is_premium,
       courses (
         title,
@@ -75,6 +78,23 @@ export default async function PracticePage() {
                 placeholder="Write your answer"
                 className="border p-3 rounded w-full"
               />
+            )}
+            
+            {question.tags?.length > 0 && (
+              <div className="flex gap-2 mb-3">
+                {question.tags.map((tag: string) => (
+                  <span key={tag} className="text-xs border rounded-full px-2 py-1">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {question.audio_url && (
+              <div className="mt-4">
+                <p className="font-medium mb-2">Listen to the answer:</p>
+                <audio controls src={question.audio_url} />
+              </div>
             )}
 
             <details className="mt-4">
